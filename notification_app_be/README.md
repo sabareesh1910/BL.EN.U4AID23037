@@ -22,6 +22,8 @@ npm install
 npm run stage1
 ```
 
+Create a local `.env` file from `.env.example` or set the same variables in your shell before running the script.
+
 ## Required Secrets
 
 Store these in `notification_app_fe/.env.local`:
