@@ -32,6 +32,8 @@ export default function NotificationCard({ notification, onView, isPriority = fa
     }
   };
 
+  const readableTimestamp = formattedDate();
+
   return (
     <Card 
       sx={{ 
@@ -63,8 +65,8 @@ export default function NotificationCard({ notification, onView, isPriority = fa
           <Typography variant="body1" sx={{ fontWeight: isViewed ? 'normal' : 'bold', mb: 1 }}>
             {Message}
           </Typography>
-          <Typography variant="caption" color="text.secondary">
-            {formattedDate()}
+          <Typography variant="caption" color="text.secondary" aria-label={`Received ${readableTimestamp}`}>
+            {readableTimestamp}
           </Typography>
         </Box>
         <Box>
@@ -72,6 +74,7 @@ export default function NotificationCard({ notification, onView, isPriority = fa
             <IconButton 
               onClick={() => !isViewed && onView(ID)}
               color={isViewed ? "success" : "default"}
+              aria-label={isViewed ? `Notification already viewed: ${Message}` : `Mark notification as viewed: ${Message}`}
             >
               {isViewed ? <CheckCircleIcon /> : <CheckCircleOutlineIcon />}
             </IconButton>
