@@ -3,6 +3,9 @@ import { fetchEvaluationNotifications, sendEvaluationLog } from '../../../../../
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
+  const responseHeaders = {
+    'Cache-Control': 'no-store',
+  };
 
   try {
     const data = await fetchEvaluationNotifications({
@@ -18,7 +21,7 @@ export async function GET(request: NextRequest) {
       message: `Notification proxy served page=${searchParams.get('page') ?? '1'} limit=${searchParams.get('limit') ?? '10'}`,
     });
 
-    return NextResponse.json(data);
+    return NextResponse.json(data, { headers: responseHeaders });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to fetch notifications';
 
@@ -29,6 +32,6 @@ export async function GET(request: NextRequest) {
       message: `Notification proxy failed: ${message}`,
     }).catch(() => undefined);
 
-    return NextResponse.json({ message }, { status: 500 });
+    return NextResponse.json({ message }, { status: 500, headers: responseHeaders });
   }
 }
