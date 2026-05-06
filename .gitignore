@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+/notification_app_fe/node_modules
+/notification_app_be/node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -15,6 +17,7 @@
 
 # next.js
 /.next/
+/notification_app_fe/.next/
 /out/
 
 # production
@@ -32,6 +35,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

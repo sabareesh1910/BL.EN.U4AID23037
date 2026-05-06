@@ -1,0 +1,25 @@
+POST http://20.207.122.201/evaluation-service/register
+Content-Type: application/json
+
+{
+  "email": "<college-or-approved-email>",
+  "name": "<full-name>",
+  "mobileNo": "<mobile-number>",
+  "githubUsername": "<github-username>",
+  "rollNo": "<roll-number>",
+  "accessCode": "<access-code>"
+}
+
+###
+
+POST http://20.207.122.201/evaluation-service/auth
+Content-Type: application/json
+
+{
+  "email": "<approved-email>",
+  "name": "<full-name>",
+  "rollNo": "<roll-number>",
+  "accessCode": "<access-code>",
+  "clientID": "<client-id>",
+  "clientSecret": "<client-secret>"
+}
