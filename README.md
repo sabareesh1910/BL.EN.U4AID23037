@@ -22,3 +22,12 @@ Frontend-track submission repository for the notification system assignment.
 - Frontend application with Material UI
 - Backend-side integration helpers for protected API access
 - Evidence assets under `evidence/`
+
+## Evidence Highlights
+
+- `evidence/stage1/top10_notifications.png`
+- `evidence/stage2/desktop-dashboard.png`
+- `evidence/stage2/desktop-notifications.png`
+- `evidence/stage2/mobile-notifications.png`
+- `evidence/stage2/desktop-demo.webm`
+- `evidence/stage2/mobile-demo.webm`
