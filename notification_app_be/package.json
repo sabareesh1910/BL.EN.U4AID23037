@@ -1,0 +1,11 @@
+{
+  "name": "notification_app_be",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stage1": "npx tsx stage1_priority_notifications.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6"
+  }
+}

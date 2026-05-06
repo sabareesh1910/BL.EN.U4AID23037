@@ -7,10 +7,20 @@ This folder is included to match the required repository structure for the front
 - Document the protected evaluation-service integration
 - Keep backend-side request examples separate from the frontend app
 - Show the auth and logging flow used by the frontend proxy routes
+- Provide the Stage 1 runnable script that fetches notifications and computes the top 10
 
 ## Actual Runtime Integration
 
 The live protected calls are handled by Next.js route handlers in `notification_app_fe/src/app/api`.
+
+## Stage 1 Script
+
+Run the protected Stage 1 script from this folder:
+
+```bash
+npm install
+npm run stage1
+```
 
 ## Required Secrets
 

@@ -15,8 +15,10 @@ Frontend-track submission repository for the notification system assignment.
 2. Install dependencies inside `notification_app_fe`.
 3. Run `npm run dev` from `notification_app_fe`.
 
-## Remaining Manual Evidence
+## Deliverables Included
 
-- Add screenshots for Stage 1 and Stage 2
-- Add the demo video file
-- Submit the final repo URL in the form
+- Reusable logging middleware package
+- Stage 1 priority-inbox design notes
+- Frontend application with Material UI
+- Backend-side integration helpers for protected API access
+- Evidence assets under `evidence/`

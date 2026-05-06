@@ -39,12 +39,14 @@ To maintain the Top N notifications from a continuous stream without sorting the
 In a real-world continuous stream, the number of notifications `M` can approach infinity. If we tried to store everything and sort, we would run out of memory $O(M)$. By maintaining a bounded heap, memory usage stays strictly at $O(N)$ and processing time per new notification is negligible $O(\log N)$, making it highly suitable for high-throughput real-time systems.
 
 ## Execution Verification
-The logic has been verified via unit tests in `src/tests/priority.test.ts`. 
+The logic has been verified via unit tests in `notification_app_fe/src/tests/priority.test.ts`.
 The tests confirm:
 - Strict hierarchical ordering (Type weight dominance).
 - Recency ordering within the same type.
 - Bounded memory usage of the heap.
 - Replacement of lower priority items with higher priority ones when the heap is full.
+
+The Stage 1 runnable script that fetches notifications from the protected API and prints the computed top 10 is available at `notification_app_be/stage1_priority_notifications.ts`.
 
 ## Stage 2 Integration Notes
 

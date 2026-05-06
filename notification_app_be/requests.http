@@ -1,25 +1,17 @@
-POST http://20.207.122.201/evaluation-service/register
-Content-Type: application/json
-
-{
-  "email": "<college-or-approved-email>",
-  "name": "<full-name>",
-  "mobileNo": "<mobile-number>",
-  "githubUsername": "<github-username>",
-  "rollNo": "<roll-number>",
-  "accessCode": "<access-code>"
-}
+GET http://localhost:3000/api/notifications?limit=10&page=1
 
 ###
 
-POST http://20.207.122.201/evaluation-service/auth
+GET http://localhost:3000/api/notifications?limit=10&page=1&notification_type=Placement
+
+###
+
+POST http://localhost:3000/api/logs
 Content-Type: application/json
 
 {
-  "email": "<approved-email>",
-  "name": "<full-name>",
-  "rollNo": "<roll-number>",
-  "accessCode": "<access-code>",
-  "clientID": "<client-id>",
-  "clientSecret": "<client-secret>"
+  "stack": "frontend",
+  "level": "info",
+  "package": "page",
+  "message": "manual log verification from local app route"
 }
