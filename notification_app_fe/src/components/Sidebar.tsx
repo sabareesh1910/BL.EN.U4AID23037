@@ -6,8 +6,10 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import { usePathname, useRouter } from 'next/navigation';
 import { useUI } from '../context/UIContext';
+import { createClientLogger } from '../../../logging_middleware/src/client';
 
 const drawerWidth = 240;
+const logger = createClientLogger('component');
 
 export default function Sidebar() {
   const router = useRouter();
@@ -21,8 +23,10 @@ export default function Sidebar() {
   ];
 
   const handleNavigation = (path: string) => {
+    logger.info(`Sidebar navigation requested for ${path}`);
     router.push(path);
     if (isMobile) {
+      logger.debug('Closing mobile sidebar after navigation');
       setSidebarOpen(false);
     }
   };
