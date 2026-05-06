@@ -7,6 +7,7 @@ import { useUI } from '../../context/UIContext';
 import NotificationCard from '../../components/NotificationCard';
 import NotificationSkeleton from '../../components/NotificationSkeleton';
 import { createClientLogger } from '../../../../logging_middleware/src/client';
+import { NOTIFICATION_TYPES, PAGE_SIZE_OPTIONS } from '../../constants';
 
 const logger = createClientLogger('page');
 
@@ -72,10 +73,11 @@ export default function NotificationsPage() {
               label="Filter Type"
               onChange={handleTypeChange}
             >
-              <MenuItem value="All">All Types</MenuItem>
-              <MenuItem value="Placement">Placement</MenuItem>
-              <MenuItem value="Result">Result</MenuItem>
-              <MenuItem value="Event">Event</MenuItem>
+              {NOTIFICATION_TYPES.map((type) => (
+                <MenuItem key={type} value={type}>
+                  {type === 'All' ? 'All Types' : type}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
           <FormControl size="small" sx={{ minWidth: 120 }}>
@@ -86,9 +88,11 @@ export default function NotificationsPage() {
               label="Items per page"
               onChange={handleLimitChange}
             >
-              <MenuItem value={10}>10</MenuItem>
-              <MenuItem value={20}>20</MenuItem>
-              <MenuItem value={50}>50</MenuItem>
+              {PAGE_SIZE_OPTIONS.map((option) => (
+                <MenuItem key={option} value={option}>
+                  {option}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
         </Box>

@@ -35,6 +35,9 @@ export const DEFAULT_PAGE_SIZE = 10;
 /** Default max pages to show in pagination (API does not return total count) */
 export const DEFAULT_TOTAL_PAGES = 10;
 
+/** Number of recent notifications shown on the dashboard preview */
+export const RECENT_ACTIVITY_PREVIEW_COUNT = 5;
+
 /** Auto-refresh interval in milliseconds (60 seconds) */
 export const AUTO_REFRESH_INTERVAL_MS = 60_000;
 

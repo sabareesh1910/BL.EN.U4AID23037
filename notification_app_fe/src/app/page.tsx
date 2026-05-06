@@ -9,6 +9,7 @@ import NotificationCard from '../components/NotificationCard';
 import NotificationSkeleton from '../components/NotificationSkeleton';
 import NotificationStats from '../components/NotificationStats';
 import { createClientLogger } from '../../../logging_middleware/src/client';
+import { PRIORITY_LIMIT_OPTIONS, RECENT_ACTIVITY_PREVIEW_COUNT } from '../constants';
 
 const logger = createClientLogger('page');
 
@@ -41,7 +42,7 @@ export default function Dashboard() {
   const filteredAll = notifications.filter(n => 
     n.Message.toLowerCase().includes(searchQuery.toLowerCase()) || 
     n.Type.toLowerCase().includes(searchQuery.toLowerCase())
-  ).slice(0, 5); // Just show top 5 on dashboard
+  ).slice(0, RECENT_ACTIVITY_PREVIEW_COUNT);
 
   return (
     <Box>
@@ -73,9 +74,11 @@ export default function Dashboard() {
               label="Show Top"
               onChange={handleLimitChange}
             >
-              <MenuItem value={10}>Top 10</MenuItem>
-              <MenuItem value={15}>Top 15</MenuItem>
-              <MenuItem value={20}>Top 20</MenuItem>
+              {PRIORITY_LIMIT_OPTIONS.map((option) => (
+                <MenuItem key={option} value={option}>
+                  {`Top ${option}`}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
         </Box>
